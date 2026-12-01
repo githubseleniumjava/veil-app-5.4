@@ -122,3 +122,22 @@ See `RELEASE_NOTES_v0.5.3_DEMO_FEATURE_UPDATE.md` for the latest v0.5.4 changes:
 
 ## v0.5.4
 See `RELEASE_NOTES_v0.5.4_SECONDARY_CONNECTIONS_AND_OTM.md` for the latest release notes and demo verification limits.
+
+
+## VEIL v0.5.5 — Feed, identity, stories, profile and OTM refinement
+
+- Joined the Home For You / You tabs directly to the VEIL header and added a feed refresh control beside notifications. Home navigation returns to the top and refreshes the feed.
+- Stories are now shown only for followed authors (follow relationships are resolved by account UID across Primary and Secondary identities), plus the user's own story in its own space.
+- Primary posts and Reels can appear in Secondary feeds; Secondary posts and Reels can appear across Secondary feeds but are excluded from Primary feeds. Primary private posts remain Unknown in Secondary For You and excluded from Secondary You.
+- Primary authors are labelled Anonymous. Secondary author links use the exact publishing space profile.
+- Profile posts use a three-column thumbnail grid. Profile Message and Block controls sit in the identity banner; Message switches to the real chat screen and opens/creates the exact Secondary-profile conversation.
+- Added per-profile visit events (repeat visits count; profile-owner visits are excluded) and profile interactions = profile visits + impressions across that profile's posts.
+- Added per-user post seen/impression tracking and share counts; the post metrics action displays seen, likes, comments, shares and combined interactions.
+- OTM requests on Primary private posts are sent by one tap as “What's your profile?” with no requester text field. The Primary post owner can respond with Link, No, a custom text response, or Delete. Responses are displayed only to the original requester and only in the space from which the request was sent.
+- Secondary comments and replies display the exact Secondary profile name; Primary comments retain their random identity behaviour. The post owner is labelled Author. Reply controls are hidden until replies exist.
+- Reel cards show the correct author identity and owner-only delete action. Message Edit, React and Delete actions are grouped in the message ellipsis menu.
+- Added screen navigation history for Android/browser Back gestures, alongside overlay handling for expanded media, comments and profile-grid posts. Added horizontal spacing to the Create screens.
+
+### v0.5.5 validation notes
+
+JavaScript syntax, HTML parsing, duplicate-ID checks and ZIP integrity are checked. This is still a demo build: no Android APK build, Firebase two-account runtime test, Cloudinary upload/delete test, or device gesture test has been performed. Firestore rules remain the existing permissive signed-in-user demo rules and are not production security rules.
