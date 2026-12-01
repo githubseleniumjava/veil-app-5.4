@@ -141,3 +141,7 @@ See `RELEASE_NOTES_v0.5.4_SECONDARY_CONNECTIONS_AND_OTM.md` for the latest relea
 ### v0.5.5 validation notes
 
 JavaScript syntax, HTML parsing, duplicate-ID checks and ZIP integrity are checked. This is still a demo build: no Android APK build, Firebase two-account runtime test, Cloudinary upload/delete test, or device gesture test has been performed. Firestore rules remain the existing permissive signed-in-user demo rules and are not production security rules.
+
+
+## v0.5.6 Layout / profile / media fixes
+See `RELEASE_NOTES_v0.5.6_LAYOUT_PROFILE_MEDIA_FIXES.md`. The For You/You tabs are flush under the header; profile-grid posts open centered; profile actions are below stats; Secondary Space metadata syncs to the signed-in account; media menus close on navigation; chat media opens in the full-screen viewer.
