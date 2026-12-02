@@ -145,3 +145,33 @@ JavaScript syntax, HTML parsing, duplicate-ID checks and ZIP integrity are check
 
 ## v0.5.6 Layout / profile / media fixes
 See `RELEASE_NOTES_v0.5.6_LAYOUT_PROFILE_MEDIA_FIXES.md`. The For You/You tabs are flush under the header; profile-grid posts open centered; profile actions are below stats; Secondary Space metadata syncs to the signed-in account; media menus close on navigation; chat media opens in the full-screen viewer.
+
+## VEIL v0.5.7 — Light Purple UI + PWA Website
+
+This update keeps the charcoal/black minimal interface and uses a brighter violet-purple accent. It restores captions below the author row, moves the post action row after the caption/media, orders actions Comments → Share → Like → Impressions → Save, reduces media height without changing aspect ratio, hides the top VEIL header while scrolling down the Home feed, adds per-author avatar colours, and removes the dedicated Reels bottom-navigation destination. Opening a feed video launches a full-screen viewer; swipe up/down moves through available feed videos and loaded Reel videos. The Home feed has extra bottom clearance so the last post can scroll above the navigation bar.
+
+The project now includes Firebase Hosting configuration and basic PWA assets (`manifest.webmanifest`, service worker, app icons). The Hosting public directory is `www`; the project alias is `veil-test-d78b4`.
+
+### Publish VEIL as a website (Firebase Hosting)
+
+1. Open Firebase Console and select project `veil-test-d78b4`.
+2. Open Build → Hosting and click Get started if Hosting has not been enabled yet.
+3. Open Google Cloud Console for the same project and launch Cloud Shell.
+4. Upload this project ZIP to Cloud Shell using the Cloud Shell ⋮ menu → Upload.
+5. In Cloud Shell, unzip the uploaded ZIP, then `cd` into the extracted `veil-app-next` project directory.
+6. Run `firebase deploy --only hosting` (Cloud Shell normally has Firebase CLI available; if prompted, complete Firebase login first).
+7. Firebase will print the public `https://veil-test-d78b4.web.app` and `https://veil-test-d78b4.firebaseapp.com` addresses. Test the link before sharing it.
+8. In Firebase Console → Authentication → Settings → Authorized domains, confirm the Hosting domain is listed. Add it if it is missing, otherwise email/password or other Firebase sign-in flows may be blocked by the domain allowlist.
+9. Share the tested HTTPS website address through WhatsApp.
+
+Hosting deployment publishes only the `www` website assets. It does not publish Firestore rules or change Firebase data. Do not run `firebase deploy` without `--only hosting` unless you intentionally want to deploy other configured Firebase services.
+
+### Add VEIL to an iPhone Home Screen
+
+1. Send the Firebase Hosting HTTPS link to the iPhone user in WhatsApp.
+2. Ask them to open the link in Safari (not an in-app WhatsApp browser).
+3. In Safari, tap Share → Add to Home Screen.
+4. If shown, enable Open as Web App, then tap Add.
+5. VEIL appears as an icon on that iPhone Home Screen and opens in a standalone web-app window.
+
+The PWA provides an app-like shortcut, not a native iOS IPA. Safari support for camera, notifications, background behaviour, file uploads and other device integrations differs from the Android Capacitor app and must be tested on real iPhones. The service worker caches the app shell only; Firebase authentication and Firestore still require a network connection.
